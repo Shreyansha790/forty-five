@@ -1,0 +1,8 @@
+# Runtime dependencies. Vercel installs this file for the API function;
+# backend/requirements.txt adds the local dev and test tools on top.
+fastapi>=0.115
+python-multipart>=0.0.9
+pydantic>=2.7
+PyMuPDF>=1.24,<2           # 2.x hard-depends on onnxruntime + numpy (~140 MB); 1.x keeps the function small
+python-docx>=1.1
+openpyxl>=3.1

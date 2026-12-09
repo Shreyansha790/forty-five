@@ -1,0 +1,7 @@
+.claude
+samples
+backend/.venv
+backend/tests
+**/__pycache__
+**/node_modules
+frontend/dist
