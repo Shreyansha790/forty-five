@@ -8,3 +8,5 @@ dist/
 .vercel
 .claude/settings.local.json
 node_modules/.vite/
+
+.env*
