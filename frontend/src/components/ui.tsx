@@ -5,7 +5,7 @@ export type Tone = 'pen' | 'good' | 'warn' | 'info' | undefined
 
 export function Kpi({ value, label, tone, hint }: { value: ReactNode; label: string; tone?: Tone; hint?: string }) {
   return (
-    <div className={`card kpi ${tone ? `kpi-${tone}` : ''}`}>
+    <div className={`kpi ${tone ? `kpi-${tone}` : ''}`}>
       <div className="kpi-label">{label}</div>
       <div className="kpi-value">{value}</div>
       {hint && <div className="kpi-hint">{hint}</div>}
@@ -36,7 +36,7 @@ export function Callout({ children, tone = 'carbon' }: { children: ReactNode; to
 export function Spinner({ label = 'Working' }: { label?: string }) {
   return (
     <div className="grid gap-3" role="status" aria-label={label}>
-      <div className="grid gap-3 sm:grid-cols-3">
+      <div className="card kpi-group grid sm:grid-cols-3">
         <div className="skeleton h-24" /><div className="skeleton h-24" /><div className="skeleton h-24" />
       </div>
       <div className="skeleton h-64" />

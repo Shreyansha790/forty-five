@@ -104,7 +104,7 @@ export function DataPage({ hero = false }: { hero?: boolean }) {
         <>
           <section className="hero grid items-center gap-x-12 gap-y-8 lg:grid-cols-[minmax(0,6fr)_minmax(0,6fr)]">
             <div>
-              <span className="badge badge-info badge-plain">For Udyam-registered micro and small suppliers</span>
+              <span className="badge badge-good badge-plain">For Udyam-registered micro and small suppliers</span>
               <h1 className="hero-title mt-4">
                 Your buyers owe you within <span className="pen">45 days</span>. Show them the arithmetic.
               </h1>
@@ -118,19 +118,19 @@ export function DataPage({ hero = false }: { hero?: boolean }) {
               <p className="mt-3 text-sm text-muted">Demo: 6 buyers, 18 months, one micro supplier.</p>
               {demoError && <div className="mt-4"><Callout tone="pen">{demoError}</Callout></div>}
             </div>
-            <div className="card p-5">
+            <div className="hero-chart">
               <div className="mb-3 flex items-center justify-between text-sm"><span className="font-medium">Days to pay, three buyers</span><span className="text-xs text-muted">bar = actual · tick = agreed</span></div>
               <HeroStrip />
             </div>
           </section>
 
-          <div className="grid gap-3 sm:grid-cols-3">
+          <div className="card kpi-group grid sm:grid-cols-3">
             {[
               { Icon: Scale, title: 'Every invoice against the Act', body: 's.15 deadline, s.16 compound interest with the working shown, s.43B(h) status by financial year.' },
               { Icon: FileText, title: 'A proposal you can send', body: 'One neutral page per buyer that cites the sections and the buyer’s own exposure. Print or download.' },
               { Icon: Lock, title: 'Nothing leaves your device', body: 'The ledger stays in this browser. The service computes and returns; it stores nothing and needs no login.' },
             ].map(({ Icon, title, body }) => (
-              <div key={title} className="card flex gap-3 p-4">
+              <div key={title} className="flex gap-3 p-2">
                 <div className="icon-tile"><Icon aria-hidden="true" /></div>
                 <div><div className="font-semibold">{title}</div><p className="mt-0.5 text-sm text-muted">{body}</p></div>
               </div>

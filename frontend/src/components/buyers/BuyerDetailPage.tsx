@@ -43,11 +43,11 @@ export function BuyerDetailPage({ analytics, slug }: { analytics: AnalyticsState
         {b.terms_exceed_cap && <p className="pb-2 text-sm text-muted">Agreed terms exceed 45 days. Under s.15 the period cannot exceed 45 days from acceptance, so the statutory deadline falls earlier than the contractual one.</p>}
       </div>
 
-      <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
+      <div className="card kpi-group grid sm:grid-cols-2 xl:grid-cols-4">
         <Kpi value={lakh(b.billed)} label="Billed" hint={`${b.invoices} invoices · ${pct(b.concentration_share)} of all billing`} />
         <Kpi value={lakh(b.outstanding)} label="Open now" tone={b.overdue_beyond_45 ? 'pen' : undefined} hint={`${lakh(b.overdue_beyond_45)} past 45 days`} />
         <Kpi value={lakh(b.cost_of_delay)} label="Cost of the delay to you" hint="at your borrowing rate" />
-        {statutory ? <Kpi value={lakh(b.interest_claim)} label="Interest under s.16" tone="pen" hint={`on ${breached.length} late invoices`} /> : <div className="card kpi"><div className="kpi-label">Interest under s.16</div><div className="mt-1"><Badge tone="warn">Not applicable</Badge></div></div>}
+        {statutory ? <Kpi value={lakh(b.interest_claim)} label="Interest under s.16" tone="pen" hint={`on ${breached.length} late invoices`} /> : <div className="kpi"><div className="kpi-label">Interest under s.16</div><div className="mt-1"><Badge tone="warn">Not applicable</Badge></div></div>}
       </div>
 
       <div className="grid gap-5 lg:grid-cols-2">

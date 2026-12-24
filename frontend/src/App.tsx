@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { BarChart3, FileText, LayoutDashboard, Settings, SlidersHorizontal, Upload, Users } from 'lucide-react'
+import { FileText, LayoutDashboard, Settings, SlidersHorizontal, Upload, Users } from 'lucide-react'
 import { href, useHashRoute } from './lib/route'
 import { useLedger } from './store/ledger'
 import { useAnalytics } from './store/useAnalytics'
@@ -31,6 +31,7 @@ export default function App() {
   const [settingsOpen, setSettingsOpen] = useState(false)
 
   const supplier = settings.supplier.name || (demo ? 'Demo supplier' : 'Your business')
+  const initials = supplier.split(/\s+/).slice(0, 2).map((w) => w[0]?.toUpperCase() ?? '').join('') || '45'
   const statutoryOff = analytics.data && !analytics.data.overview.statutory_applicable
   const loaded = invoices.length > 0
 
@@ -55,47 +56,46 @@ export default function App() {
     </a>
   ))
 
+  const routeKey = `${route.page}:${(route as { slug?: string }).slug ?? ''}`
+
   return (
     <div className="shell">
-      <aside className="sidebar no-print">
-        <a href={href.overview} className="brand"><span className="brand-mark">45</span>Forty-Five</a>
-        <nav aria-label="Main" className="grid">{navLinks('nav-item')}</nav>
-        <div className="sidebar-foot">
-          <div className="who">
-            <div className="who-name truncate" title={supplier}>{supplier}</div>
-            <div className="who-sub">{demo ? 'Demo ledger' : loaded ? `${invoices.length} invoices in this browser` : 'No ledger loaded'}</div>
+      <header className="topnav no-print">
+        <div className="topnav-in">
+          <a href={href.overview} className="brand"><span className="brand-mark">45</span>Forty-Five</a>
+          <nav aria-label="Main" className="navlinks">{navLinks('nav-item')}</nav>
+          <div className="nav-right">
+            <div className="who">
+              <div className="who-name">{supplier}</div>
+              <div className="who-sub">{demo ? 'Demo ledger' : loaded ? `${invoices.length} invoices in this browser` : 'No ledger loaded'}</div>
+            </div>
+            <button type="button" className="avatar" onClick={() => setSettingsOpen(true)} aria-label="Settings" title="Settings">
+              <Settings className="h-[18px] w-[18px]" aria-hidden="true" />
+            </button>
+            <span className="sr-only">{initials}</span>
           </div>
-          <button type="button" className="btn justify-start" onClick={() => setSettingsOpen(true)}><Settings aria-hidden="true" />Settings</button>
         </div>
-      </aside>
+      </header>
 
-      <div className="min-w-0">
-        <header className="topbar no-print lg:hidden">
-          <div className="flex items-center justify-between px-4 py-2.5">
-            <a href={href.overview} className="brand !p-0"><span className="brand-mark">45</span>Forty-Five</a>
-            <button type="button" className="btn btn-sm" onClick={() => setSettingsOpen(true)} aria-label="Settings"><Settings aria-hidden="true" /><span className="hidden sm:inline">Settings</span></button>
-          </div>
-          <nav aria-label="Main" className="tabbar">{navLinks('tab-item')}</nav>
-        </header>
+      <main className="main">
+        <div key={routeKey} className="container enter grid gap-6">
+          {loaded && (
+            <div className="context-strip no-print">
+              <span className="num">{invoices.length} invoices</span><span className="dot" />
+              <span>as of {settings.as_of ?? 'today'}</span><span className="dot" />
+              <span>bank rate {settings.bank_rate_pct}%</span><span className="dot" />
+              <span>borrowing {settings.borrowing_rate_pct}%</span>
+              {analytics.busy && <span role="status" className="ml-auto">recomputing…</span>}
+              {statutoryOff && <Badge tone="warn">Statutory section not applicable</Badge>}
+            </div>
+          )}
+          {storageWarning && <Callout tone="pen">{storageWarning}</Callout>}
+          {analytics.error && <Callout tone="pen">{analytics.error}</Callout>}
+          {page}
+        </div>
+      </main>
 
-        <main className="main">
-          <div key={`${route.page}:${(route as { slug?: string }).slug ?? ''}`} className="container enter grid gap-5">
-            {loaded && (
-              <div className="context-strip no-print">
-                <span className="num">{invoices.length} invoices</span><span className="dot" />
-                <span>as of {settings.as_of ?? 'today'}</span><span className="dot" />
-                <span>bank rate {settings.bank_rate_pct}%</span><span className="dot" />
-                <span>borrowing {settings.borrowing_rate_pct}%</span>
-                {analytics.busy && <span role="status" className="ml-auto flex items-center gap-1.5"><BarChart3 className="h-3.5 w-3.5 animate-pulse" aria-hidden="true" />recomputing</span>}
-                {statutoryOff && <Badge tone="warn">Statutory section not applicable</Badge>}
-              </div>
-            )}
-            {storageWarning && <Callout tone="pen">{storageWarning}</Callout>}
-            {analytics.error && <Callout tone="pen">{analytics.error}</Callout>}
-            {page}
-          </div>
-        </main>
-      </div>
+      <nav aria-label="Main" className="bottombar no-print">{navLinks('tab-item')}</nav>
 
       {settingsOpen && <SettingsDrawer onClose={() => setSettingsOpen(false)} />}
     </div>

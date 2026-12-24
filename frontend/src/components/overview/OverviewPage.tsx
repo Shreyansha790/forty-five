@@ -26,14 +26,14 @@ export function OverviewPage({ analytics }: { analytics: AnalyticsState }) {
         actions={worst && <a href={href.pack(worst.slug)} className="btn btn-primary">Draft proposal for {worst.buyer.split(' ')[0]}<ArrowRight aria-hidden="true" /></a>}
       />
 
-      <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
+      <div className="card kpi-group grid sm:grid-cols-2 xl:grid-cols-3">
         <Kpi value={lakh(o.outstanding)} label="Cash tied up with buyers" hint={`across ${o.invoices} invoices · DSO ${days(o.dso_weighted)}`} />
         <Kpi value={lakh(o.overdue)} label="Past the agreed date" tone={o.overdue ? 'warn' : undefined} hint="contractual terms, as agreed with each buyer" />
         <Kpi value={lakh(o.overdue_beyond_45)} label="Past 45 days from acceptance" tone={o.overdue_beyond_45 ? 'pen' : undefined} hint="the limit under s.15 of the MSMED Act" />
         {o.statutory_applicable ? (
           <Kpi value={lakh(o.interest_accrued)} label={`Interest the Act provides for (s.16, ${r.interest_rate_pa_pct}%)`} tone="pen" hint={`growing ${inr(o.interest_per_day)} a day · compound, monthly rests, 3 × bank rate ${r.bank_rate_pct}%`} />
         ) : (
-          <div className="card kpi"><div className="kpi-label">Interest under s.16</div><div className="mt-1"><Badge tone="warn">Not applicable</Badge></div><div className="kpi-hint">{o.statutory_reason}</div></div>
+          <div className="kpi"><div className="kpi-label">Interest under s.16</div><div className="mt-1"><Badge tone="warn">Not applicable</Badge></div><div className="kpi-hint">{o.statutory_reason}</div></div>
         )}
         <Kpi value={lakh(o.tax_deferred + o.tax_at_risk)} label="Buyers' expense deferred or at risk under s.43B(h)" hint={`${lakh(o.tax_deferred)} already deferred · illustrative tax effect ${inr(o.tax_illustrative_effect)} at ${r.illustrative_tax_rate_pct}%`} />
         <Kpi value={lakh(o.cost_of_delay)} label="What late payment cost you" hint={`at your borrowing rate · ${lakh(o.cost_of_terms)} measured against 45 days`} />

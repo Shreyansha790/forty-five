@@ -7,7 +7,7 @@ const MUTED = 'var(--color-muted)'
 const LINE = 'var(--color-line)'
 const PEN = 'var(--color-pen)'
 const CARBON = 'var(--color-accent)'
-const MONO = 'var(--font-mono)'
+const MONO = 'var(--font-sans)'
 
 function HiddenTable({ head, rows }: { head: string[]; rows: (string | number)[][] }) {
   return (

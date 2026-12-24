@@ -83,10 +83,10 @@ export function SimulatorPage({ analytics, buyer }: { analytics: AnalyticsState;
         <div className="grid gap-5">
           {error && <Callout tone="pen">{error}</Callout>}
           {res && best && (
-            <div className="grid gap-3 sm:grid-cols-3">
-              <div className="card kpi"><div className="kpi-label">Peak funding gap today</div><div className="kpi-value">{lakh(res.results[0].peak_gap)}</div><div className="kpi-hint">{res.results[0].days_in_deficit} days in deficit</div></div>
-              <div className="card kpi"><div className="kpi-label">Cost of the gap today</div><div className="kpi-value">{lakh(res.results[0].total_cost)}</div><div className="kpi-hint">{res.results[0].annualised_pct}% of billing, annualised</div></div>
-              <div className={`card kpi ${best.saving_vs_baseline >= 0 ? 'kpi-good' : 'kpi-pen'}`}><div className="kpi-label">Best alternative saves</div><div className="kpi-value">{lakh(Math.abs(best.saving_vs_baseline))}</div><div className="kpi-hint">{best.label}</div></div>
+            <div className="card kpi-group grid sm:grid-cols-3">
+              <div className="kpi"><div className="kpi-label">Peak funding gap today</div><div className="kpi-value">{lakh(res.results[0].peak_gap)}</div><div className="kpi-hint">{res.results[0].days_in_deficit} days in deficit</div></div>
+              <div className="kpi"><div className="kpi-label">Cost of the gap today</div><div className="kpi-value">{lakh(res.results[0].total_cost)}</div><div className="kpi-hint">{res.results[0].annualised_pct}% of billing, annualised</div></div>
+              <div className={`kpi ${best.saving_vs_baseline >= 0 ? 'kpi-good' : 'kpi-pen'}`}><div className="kpi-label">Best alternative saves</div><div className="kpi-value">{lakh(Math.abs(best.saving_vs_baseline))}</div><div className="kpi-hint">{best.label}</div></div>
             </div>
           )}
           {res && (

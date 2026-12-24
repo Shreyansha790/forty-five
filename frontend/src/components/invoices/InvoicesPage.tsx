@@ -63,10 +63,10 @@ export function InvoicesPage({ analytics, buyer, status }: { analytics: Analytic
       <PageHeader title="Invoices" lead="Every invoice with its statutory position. Open a row to see how the deadline and the interest were computed."
         actions={<button type="button" className="btn" onClick={exportCsv}><Download aria-hidden="true" />Download CSV</button>} />
 
-      <div className="grid gap-3 sm:grid-cols-3">
-        <div className="card kpi"><div className="kpi-label">Showing</div><div className="kpi-value">{rows.length}</div><div className="kpi-hint">of {data.invoices.length} invoices</div></div>
-        <div className="card kpi"><div className="kpi-label">Billed · open</div><div className="kpi-value">{inr(totals.amount)}</div><div className="kpi-hint">{inr(totals.out)} still open</div></div>
-        <div className="card kpi kpi-pen"><div className="kpi-label">Interest under the Act</div><div className="kpi-value">{totals.int > 0 ? inr(totals.int) : '—'}</div><div className="kpi-hint">s.16, on the rows shown</div></div>
+      <div className="card kpi-group grid sm:grid-cols-3">
+        <div className="kpi"><div className="kpi-label">Showing</div><div className="kpi-value">{rows.length}</div><div className="kpi-hint">of {data.invoices.length} invoices</div></div>
+        <div className="kpi"><div className="kpi-label">Billed · open</div><div className="kpi-value">{inr(totals.amount)}</div><div className="kpi-hint">{inr(totals.out)} still open</div></div>
+        <div className="kpi kpi-pen"><div className="kpi-label">Interest under the Act</div><div className="kpi-value">{totals.int > 0 ? inr(totals.int) : '—'}</div><div className="kpi-hint">s.16, on the rows shown</div></div>
       </div>
 
       <section className="card">
