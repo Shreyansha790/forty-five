@@ -60,10 +60,10 @@ export default function App() {
       <aside className="sidebar no-print">
         <a href={href.overview} className="brand"><span className="brand-mark">45</span>Forty-Five</a>
         <nav aria-label="Main" className="grid">{navLinks('nav-item')}</nav>
-        <div className="mt-auto grid gap-2 border-t border-[var(--color-line)] pt-4">
-          <div className="px-2">
-            <div className="truncate text-sm font-medium" title={supplier}>{supplier}</div>
-            <div className="text-xs text-muted">{demo ? 'Demo ledger' : loaded ? `${invoices.length} invoices in this browser` : 'No ledger loaded'}</div>
+        <div className="sidebar-foot">
+          <div className="who">
+            <div className="who-name truncate" title={supplier}>{supplier}</div>
+            <div className="who-sub">{demo ? 'Demo ledger' : loaded ? `${invoices.length} invoices in this browser` : 'No ledger loaded'}</div>
           </div>
           <button type="button" className="btn justify-start" onClick={() => setSettingsOpen(true)}><Settings aria-hidden="true" />Settings</button>
         </div>
@@ -79,7 +79,7 @@ export default function App() {
         </header>
 
         <main className="main">
-          <div className="container grid gap-5">
+          <div key={`${route.page}:${(route as { slug?: string }).slug ?? ''}`} className="container enter grid gap-5">
             {loaded && (
               <div className="context-strip no-print">
                 <span className="num">{invoices.length} invoices</span><span className="dot" />

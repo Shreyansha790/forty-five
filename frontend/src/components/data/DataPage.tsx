@@ -102,10 +102,10 @@ export function DataPage({ hero = false }: { hero?: boolean }) {
     <div className="grid gap-5">
       {hero ? (
         <>
-          <section className="grid items-center gap-x-12 gap-y-8 py-4 lg:grid-cols-[minmax(0,6fr)_minmax(0,6fr)] lg:py-8">
+          <section className="hero grid items-center gap-x-12 gap-y-8 lg:grid-cols-[minmax(0,6fr)_minmax(0,6fr)]">
             <div>
               <span className="badge badge-info badge-plain">For Udyam-registered micro and small suppliers</span>
-              <h1 className="mt-4 text-[2rem] leading-[1.1] font-semibold tracking-tight sm:text-[2.6rem]">
+              <h1 className="hero-title mt-4">
                 Your buyers owe you within <span className="pen">45 days</span>. Show them the arithmetic.
               </h1>
               <p className="mt-4 max-w-[34rem] text-[1.05rem] text-muted">
