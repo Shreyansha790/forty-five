@@ -43,7 +43,7 @@ export function InvoiceReview({ result, source, onAdd, onDiscard }: { result: Pa
       <div>
         <p className="mb-3 text-sm">
           {result.needs_review
-            ? <>Some fields were read with low confidence. Check the ones with a <span className="hl hl-near">yellow</span> or <span className="hl hl-miss">pink</span> edge, then add the invoice.</>
+            ? <>Some fields were read with low confidence. Check the ones with a <span className="hl hl-near">amber</span> or <span className="hl hl-miss">red</span> edge, then add the invoice.</>
             : <>Every core field was read with good confidence. Check once, then add the invoice.</>}
         </p>
         <div className="grid gap-3 sm:grid-cols-2">
@@ -66,20 +66,20 @@ export function InvoiceReview({ result, source, onAdd, onDiscard }: { result: Pa
           <button type="button" className="btn" onClick={onDiscard}>Discard</button>
         </div>
       </div>
-      <div className="carbon max-h-[28rem] overflow-auto px-4 py-3 text-xs leading-relaxed">
-        <p className="mb-2 font-bold">What the parser read, and where</p>
+      <div className="panel max-h-[28rem] overflow-auto px-4 py-3 text-xs leading-relaxed">
+        <p className="mb-2 font-semibold text-[var(--color-ink)]">What the parser read, and where</p>
         <dl className="grid grid-cols-[auto_1fr] gap-x-3 gap-y-1">
           {Object.entries(result.fields).map(([k, f]) => (
             <div key={k} className="contents">
-              <dt className="font-bold">{LABELS[k] ?? k}</dt>
-              <dd><span className={`hl ${confidenceClass(f.confidence)}`}>{String(f.value)}</span> <span className="opacity-70">{Math.round(f.confidence * 100)}% · “{f.evidence.slice(0, 90)}”</span></dd>
+              <dt className="font-medium text-[var(--color-ink)]">{LABELS[k] ?? k}</dt>
+              <dd><span className={`hl ${confidenceClass(f.confidence)}`}>{String(f.value)}</span> <span className="text-muted">{Math.round(f.confidence * 100)}% · “{f.evidence.slice(0, 90)}”</span></dd>
             </div>
           ))}
         </dl>
         {result.supplier_gstin && <p className="mt-3 opacity-80">Issuer GSTIN taken as {result.supplier_gstin}. Set yours in Settings if this is wrong.</p>}
         <details className="mt-3">
           <summary className="cursor-pointer">Raw text</summary>
-          <pre className="mt-2 whitespace-pre-wrap">{result.raw_text.slice(0, 6000)}</pre>
+          <pre className="mono mt-2 whitespace-pre-wrap text-[11px]">{result.raw_text.slice(0, 6000)}</pre>
         </details>
       </div>
     </div>

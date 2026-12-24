@@ -1,6 +1,7 @@
 import { useEffect } from 'react'
 import { ledger, useLedger } from '../../store/ledger'
 import type { UdyamCategory } from '../../types'
+import { X } from 'lucide-react'
 import { Field } from '../ui'
 
 export function SettingsDrawer({ onClose }: { onClose: () => void }) {
@@ -21,13 +22,13 @@ export function SettingsDrawer({ onClose }: { onClose: () => void }) {
   return (
     <>
       <div className="scrim no-print" onClick={onClose} />
-      <aside className="drawer sheet no-print p-6" role="dialog" aria-label="Settings">
-        <div className="mb-5 flex items-baseline justify-between">
-          <h2 className="text-lg font-bold">Settings</h2>
-          <button type="button" className="btn" onClick={onClose}>Done</button>
+      <aside className="drawer card no-print p-6" role="dialog" aria-label="Settings">
+        <div className="mb-5 flex items-center justify-between">
+          <h2 className="text-lg font-semibold">Settings</h2>
+          <button type="button" className="btn btn-sm" onClick={onClose}><X aria-hidden="true" />Done</button>
         </div>
 
-        <h3 className="mb-2 text-sm font-bold">Who you are</h3>
+        <h3 className="mb-2 text-xs font-semibold text-muted">Who you are</h3>
         <div className="grid gap-3">
           <Field label="Business name">
             <input className="input" value={s.supplier.name} onChange={(e) => ledger.setSettings({ supplier: { ...s.supplier, name: e.target.value } })} />
@@ -56,7 +57,7 @@ export function SettingsDrawer({ onClose }: { onClose: () => void }) {
           </label>
         </div>
 
-        <h3 className="mt-6 mb-2 text-sm font-bold">Rates and dates</h3>
+        <h3 className="mt-6 mb-2 text-xs font-semibold text-muted">Rates and dates</h3>
         <div className="grid gap-3">
           <Field label="As-of date (leave empty for today)">
             <input className="input" type="date" value={s.as_of ?? ''} onChange={(e) => ledger.setSettings({ as_of: e.target.value || null })} />
@@ -68,9 +69,9 @@ export function SettingsDrawer({ onClose }: { onClose: () => void }) {
           <Field label="Share of an invoice that is your own input cost (0 to 1)">{num('cost_ratio', 0.05, 0, 1)}</Field>
         </div>
 
-        <h3 className="mt-6 mb-2 text-sm font-bold">Data</h3>
+        <h3 className="mt-6 mb-2 text-xs font-semibold text-muted">Data</h3>
         <p className="mb-2 text-sm text-muted">{invoices.length} invoices are stored in this browser only. Nothing is sent anywhere except to the local analysis service.</p>
-        <button type="button" className="btn pen" onClick={() => { if (confirm('Remove every invoice from this browser?')) { ledger.clear(); onClose() } }}>
+        <button type="button" className="btn btn-danger" onClick={() => { if (confirm('Remove every invoice from this browser?')) { ledger.clear(); onClose() } }}>
           Clear all invoices
         </button>
       </aside>

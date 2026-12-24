@@ -2,11 +2,12 @@
 import type { Bucket, TrendPoint } from '../types'
 import { fmtMonth, inr, lakh } from '../lib/format'
 
-const INK = 'var(--color-ink)'
+const INK = 'var(--color-primary)'
 const MUTED = 'var(--color-muted)'
 const LINE = 'var(--color-line)'
 const PEN = 'var(--color-pen)'
-const CARBON = 'var(--color-carbon)'
+const CARBON = 'var(--color-accent)'
+const MONO = 'var(--font-mono)'
 
 function HiddenTable({ head, rows }: { head: string[]; rows: (string | number)[][] }) {
   return (
@@ -34,9 +35,9 @@ export function Bars({ buckets, capIndex = 3, by = 'amount', title }: { buckets:
           const late = i >= capIndex
           return (
             <g key={b.label} transform={`translate(0 ${i * rowH})`}>
-              <text x={labelW - 8} y={rowH / 2 + 4} textAnchor="end" fontSize="11" fill={MUTED} className="num">{b.label} d</text>
-              <rect x={labelW} y={5} width={Math.max(bw, v > 0 ? 2 : 0)} height={rowH - 10} fill={late ? PEN : INK} opacity={late ? 0.85 : 1} />
-              <text x={labelW + bw + 6} y={rowH / 2 + 4} fontSize="11" fill={INK} className="num">
+              <text x={labelW - 8} y={rowH / 2 + 4} textAnchor="end" fontSize="11" fill={MUTED} fontFamily={MONO}>{b.label} d</text>
+              <rect x={labelW} y={5} width={Math.max(bw, v > 0 ? 2 : 0)} height={rowH - 10} rx="3" fill={late ? PEN : INK} opacity={late ? 0.9 : 1} />
+              <text x={labelW + bw + 6} y={rowH / 2 + 4} fontSize="11" fill="var(--color-ink)" fontFamily={MONO}>
                 {by === 'amount' ? lakh(v) : v}{by === 'amount' && b.count ? ` · ${b.count}` : ''}
               </text>
             </g>
@@ -79,7 +80,7 @@ export function TrendLine({ points, agreed, cap = 45, title }: { points: TrendPo
             <text x={padL + 4} y={y(agreed) - 4} fontSize="10" fill={CARBON}>{agreed} d agreed</text>
           </>
         )}
-        {d && <path d={d} fill="none" stroke={INK} strokeWidth="2.2" strokeLinejoin="round" />}
+        {d && <path d={d} fill="none" stroke={INK} strokeWidth="2" strokeLinejoin="round" strokeLinecap="round" />}
         {points.map((p, i) => p.avg_days_to_pay !== null && (
           <circle key={p.month} cx={x(i)} cy={y(p.avg_days_to_pay)} r="3.2" fill={p.avg_days_to_pay > cap ? PEN : INK} />
         ))}
@@ -177,17 +178,17 @@ export function HeroStrip() {
       {[0, 30, 60, 90, 120].map((t) => (
         <g key={t}>
           <line x1={x(t)} x2={x(t)} y1={0} y2={rows.length * rowH} stroke={LINE} />
-          {t !== 60 && <text x={x(t)} y={rows.length * rowH + 16} textAnchor="middle" fontSize="11" fill={MUTED}>{t} d</text>}
+          {t !== 60 && <text x={x(t)} y={rows.length * rowH + 16} textAnchor="middle" fontSize="11" fill={MUTED} fontFamily={MONO}>{t} d</text>}
         </g>
       ))}
       <line x1={x(45)} x2={x(45)} y1={0} y2={rows.length * rowH} stroke={PEN} strokeWidth="2" strokeDasharray="5 3" />
       <text x={x(45) + 4} y={rows.length * rowH + 16} fontSize="11" fill={PEN} fontWeight="700">45 · the Act</text>
       {rows.map((r, i) => (
         <g key={r.name} transform={`translate(0 ${i * rowH})`}>
-          <text x={labelW - 10} y={rowH / 2 + 5} textAnchor="end" fontSize="14" fontWeight="600" fill={INK}>{r.name}</text>
-          <rect className="grow-bar" x={labelW} y={rowH / 2 - 9} width={x(r.actual) - labelW} height={18} fill={r.actual > 45 ? PEN : INK} opacity={0.9} rx="2" />
-          <line x1={x(r.agreed)} x2={x(r.agreed)} y1={rowH / 2 - 14} y2={rowH / 2 + 14} stroke={CARBON} strokeWidth="2.5" />
-          <text x={x(r.actual) + 6} y={rowH / 2 + 5} fontSize="13" fontWeight="700" fill={INK} className="num">{r.actual} d</text>
+          <text x={labelW - 12} y={rowH / 2 + 5} textAnchor="end" fontSize="13" fontWeight="500" fill="var(--color-ink)">{r.name}</text>
+          <rect className="grow-bar" x={labelW} y={rowH / 2 - 8} width={x(r.actual) - labelW} height={16} fill={r.actual > 45 ? PEN : INK} rx="4" />
+          <line x1={x(r.agreed)} x2={x(r.agreed)} y1={rowH / 2 - 13} y2={rowH / 2 + 13} stroke={CARBON} strokeWidth="2.5" strokeLinecap="round" />
+          <text x={x(r.actual) + 8} y={rowH / 2 + 4} fontSize="12" fontWeight="600" fill="var(--color-ink)" fontFamily={MONO}>{r.actual} d</text>
         </g>
       ))}
     </svg>
