@@ -5,6 +5,7 @@ import { useAnalytics } from './store/useAnalytics'
 import { Callout } from './components/ui'
 import { SettingsDrawer } from './components/settings/SettingsDrawer'
 import { DataPage } from './components/data/DataPage'
+import { EmptyPage } from './components/data/EmptyPage'
 import { OverviewPage } from './components/overview/OverviewPage'
 import { BuyersPage } from './components/buyers/BuyersPage'
 import { BuyerDetailPage } from './components/buyers/BuyerDetailPage'
@@ -31,7 +32,7 @@ export default function App() {
 
   let page
   if (invoices.length === 0 && route.page !== 'data') {
-    page = <DataPage hero />
+    page = route.page === 'overview' || !(route.page in { buyers: 1, buyer: 1, invoices: 1, simulate: 1, pack: 1 }) ? <DataPage hero /> : <EmptyPage page={route.page} />
   } else {
     switch (route.page) {
       case 'data': page = <DataPage />; break

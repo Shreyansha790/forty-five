@@ -177,7 +177,7 @@ export function HeroStrip() {
       {[0, 30, 60, 90, 120].map((t) => (
         <g key={t}>
           <line x1={x(t)} x2={x(t)} y1={0} y2={rows.length * rowH} stroke={LINE} />
-          <text x={x(t)} y={rows.length * rowH + 16} textAnchor="middle" fontSize="11" fill={MUTED}>{t} d</text>
+          {t !== 60 && <text x={x(t)} y={rows.length * rowH + 16} textAnchor="middle" fontSize="11" fill={MUTED}>{t} d</text>}
         </g>
       ))}
       <line x1={x(45)} x2={x(45)} y1={0} y2={rows.length * rowH} stroke={PEN} strokeWidth="2" strokeDasharray="5 3" />
